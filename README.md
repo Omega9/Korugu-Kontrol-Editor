@@ -1,10 +1,13 @@
 # Korugu Kontrol Editor
 
+[Russian version](README.ru.md)
+
 Cross-platform configurator for **KORG nanoPAD** (original, USB `VID_0944/PID_010E`, internal code `X07840`) —
 a free replacement for KORG Kontrol Editor, plus a CLI and a pure-Python protocol library.
-Inspired by [NRGZ](https://github.com/Omega9/NRGZ) for the You Rock Guitar.
 
-![Scenes tab](captures/gui-en-connected.png)
+Vibecode: GigaChat Reason
+
+![Scenes tab](screenshot.png)
 
 ## Layout
 
@@ -15,7 +18,8 @@ Inspired by [NRGZ](https://github.com/Omega9/NRGZ) for the You Rock Guitar.
 | `tests/` | `unittest`: codec, containers (byte-exact), session on an emulated device, ALSA parsers/decoder — 36 tests |
 | `docs/` | `protocol.md` (verified nanoPAD protocol), `devices.md`, `research.md` (editor files, links) |
 | `reference/` | Official Korg `nanoPAD MIDI Implementation` (Rev 1.00, 2008.12.04) |
-| `captures/` | Live SysEx captures, JSON dumps/backups, GUI screenshots |
+| `captures/` | Live SysEx probe (`probe-01.jsonl`) and device backup (`device-backup.json`) |
+| `packaging/` | PyInstaller specs, AppImage build script, `.desktop` entry and icon; CI in `.github/workflows/build.yml` |
 | `AGENTS.md` | Short context for AI agents / new developers: what is known, verified and how to continue |
 
 ## Run
@@ -94,11 +98,33 @@ diff/inspect CLI commands, scriptable library API.
   No Korg driver is required — the device is a standard USB-MIDI class device.
 - **macOS**: `mido` + `python-rtmidi` backend is implemented but not tested yet.
 
+## Packaging and distribution
+
+GitHub Actions (`.github/workflows/build.yml`) builds and tests artifacts for all three platforms without a device:
+
+| Job | Runner | Output |
+|---|---|---|
+| `linux` | `ubuntu-22.04` | tests, `Korugu-Kontrol-Editor-<version>-linux-x86_64.tar.gz`, updatable `...-x86_64.AppImage` + `.zsync` |
+| `windows` | `windows-latest` | `Korugu-Kontrol-Editor-<version>-windows-x86_64.zip` |
+| `macos` | `macos-15` | `Korugu-Kontrol-Editor-<version>-macos-<arch>.dmg` |
+| `release` | `ubuntu-22.04`, on `v*` tags | GitHub Release with all artifacts |
+
+PyInstaller specs live in `packaging/`: `korugu-editor.spec` (GUI onedir bundle, macOS `.app`) and `korugu-cli.spec` (single-file CLI). Local build:
+
+```bash
+python -m pip install PySide6-Essentials mido python-rtmidi pyinstaller
+python -m PyInstaller --noconfirm --clean packaging/korugu-editor.spec
+python -m PyInstaller --noconfirm --clean packaging/korugu-cli.spec
+./packaging/appimage/build-appimage.sh   # Linux; needs zsyncmake; appimagetool is downloaded or set APPIMAGETOOL
+```
+
+The AppImage embeds update information `gh-releases-zsync|<owner>|<repo>|latest|Korugu-Kontrol-Editor-*.AppImage.zsync` (defaults `Omega9/Korugu-Kontrol-Editor`; override `GITHUB_REPO_OWNER`, `GITHUB_REPO_NAME` or `APPIMAGE_UPDATE_INFO`). Publish both the AppImage and `.AppImage.zsync` in a GitHub Release for updates. Details and requirements are in `packaging/README.md`.
+
 ## Limitations and next steps
 
 - Only the original nanoPAD (`X07840`) is implemented and verified. See `docs/devices.md` for adding nanoPAD2, nanoKONTROL2, nanoKEY2.
-- `restore` / "Write all to device" was not executed on the real device (to avoid overwriting user scenes); writes were tested with identical data only.
-- No packaging (PyInstaller/CI/AppImage) yet.
+- `restore` / "Write all to device" was not executed on the real device (to avoid overwriting all scenes); single-scene writes were verified with identical data on Windows and with changed data + restore on Linux.
+- Packaged Windows/macOS builds are produced by CI but have not yet been tested on real hardware.
 - Byte areas marked "dummy" (global 3..63, scene tail) are preserved as read and not interpreted.
 
 
@@ -108,4 +134,3 @@ diff/inspect CLI commands, scriptable library API.
   clicking a pad selects it. Drawing is implemented by `NanoPadLineArt` in `korugu_gui/app.py`.
 - The Monitor tab starts listening automatically when opened while connected (and when connecting on that tab);
   a status line explains whether monitoring is active. Incoming Note On/Off, CC, Pitch Bend and SysEx are shown as hex.
-- Rollback backups for the line-art/monitor changes: `backups/app.py.before-lineart.bak`, `backups/i18n.py.before-lineart.bak`.

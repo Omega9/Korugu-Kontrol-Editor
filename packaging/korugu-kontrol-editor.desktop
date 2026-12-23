@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Korugu Kontrol Editor
+Comment=Configurator for the KORG nanoPAD (original)
+Exec=korugu-editor
+Icon=korugu-kontrol-editor
+Terminal=false
+Categories=AudioVideo;Audio;Midi;
+Keywords=korugu;korg;nanopad;midi;
+StartupNotify=true

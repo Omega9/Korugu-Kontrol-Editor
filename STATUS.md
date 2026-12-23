@@ -28,7 +28,7 @@ All code, comments and docs are in English; Russian exists only as GUI localizat
 - `dump-global`: `00 01 7f … 5a 00 79 01 a7 01 7f 00 0b 00 0b ff ff ff ff`.
 - `backup`: all 4 scenes (`Chromatic 0..3`) + global read.
 - `write-scene --slot 0 --yes --verify`: change_scene + dump + Scene Write + read-back match (same data as already stored).
-- GUI: connect, read all scenes, edit model reactivity, language switch EN→RU→EN preserves connection/data, screenshots in `captures/gui-*.png`.
+- GUI: connect, read all scenes, edit model reactivity, language switch EN→RU→EN preserves connection/data (current screenshot: `screenshot.png`).
 
 ## Verified on a live nanoPAD (Linux, Python 3.14, PySide6 6.12.1)
 

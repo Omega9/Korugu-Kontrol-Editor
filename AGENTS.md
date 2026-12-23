@@ -30,7 +30,7 @@ korugu_gui/             PySide6 GUI: app.py, i18n.py (EN keys + RU dictionary), 
 tests/                  unittest (protocol, containers, device emulator, ALSA parsers/decoder) + fixtures
 docs/                   protocol.md, devices.md, research.md
 reference/              official nanoPAD MIDI Implementation text (Korg, 2008-12-04)
-captures/               live probe-01.jsonl, JSON dumps, backups, GUI screenshots (en/ru)
+captures/               live probe-01.jsonl and device-backup.json
 ```
 
 ## Commands
@@ -95,6 +95,6 @@ Run everything from the project root (imports `korugu` / `korugu_gui` resolve fr
 - Added native Linux ALSA backend (`korugu/alsa.py` + backend selection in `transport.py`, CLI `--backend` choices):
   `aseq` via ctypes/libasound, rawmidi fallback, `mido` remains fallback; verified on a live nanoPAD
   (list/info/dump/backup, changed-data write + restore, GUI). 36 tests pass.
-- Added `NanoPadLineArt` (vector line-art of the device, clickable pads) to the Scenes tab; backup copies are in `backups/`.
+- Added `NanoPadLineArt` (vector line-art of the device, clickable pads) to the Scenes tab.
 - Monitor tab auto-starts when opened while connected; status label shows the monitoring state (EN/RU).
 - Files: GUI opens/saves `.nanopad_set` and `.nanopad_glob`; core/CLI also handle `.nanopad_data` (single scene).

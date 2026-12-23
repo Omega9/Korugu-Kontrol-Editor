@@ -10,9 +10,9 @@ Inspired by [NRGZ](https://github.com/Omega9/NRGZ) for the You Rock Guitar.
 
 | Path | Contents |
 |---|---|
-| `korugu/` | Pure-Python core (no Qt): SysEx protocol, KORG Editor containers, transports, device session, operations, CLI |
+| `korugu/` | Pure-Python core (no Qt): SysEx protocol, KORG Editor containers, transports (native Linux ALSA, WinMM, mido fallback), device session, operations, CLI |
 | `korugu_gui/` | Qt Widgets panel (PySide6): `app.py`, EN/RU translations in `i18n.py` |
-| `tests/` | `unittest`: codec, containers (byte-exact), session on an emulated device — 22 tests |
+| `tests/` | `unittest`: codec, containers (byte-exact), session on an emulated device, ALSA parsers/decoder — 36 tests |
 | `docs/` | `protocol.md` (verified nanoPAD protocol), `devices.md`, `research.md` (editor files, links) |
 | `reference/` | Official Korg `nanoPAD MIDI Implementation` (Rev 1.00, 2008.12.04) |
 | `captures/` | Live SysEx captures, JSON dumps/backups, GUI screenshots |
@@ -21,9 +21,10 @@ Inspired by [NRGZ](https://github.com/Omega9/NRGZ) for the You Rock Guitar.
 ## Run
 
 ```bash
-# GUI (Windows: WinMM via ctypes, no extra packages; Linux/macOS: mido + python-rtmidi)
+# GUI (Windows: WinMM via ctypes; Linux: native ALSA via ctypes;
+# macOS or optional Linux fallback: mido + python-rtmidi)
 python -m pip install PySide6-Essentials
-python -m pip install mido python-rtmidi        # Linux / macOS only
+python -m pip install mido python-rtmidi        # macOS or optional Linux fallback
 python -m korugu_gui                            # UI language: English by default
 python -m korugu_gui --lang ru                  # start in Russian
 python -m korugu_gui --connect                  # connect and read the device on startup
@@ -45,13 +46,26 @@ python -m unittest discover -s tests -v
 
 `pip install -e .` provides the `korugu` and `korugu-editor` console scripts. The core has no third-party dependencies.
 
+## Transport backends
+
+`--backend` (CLI) selects a transport; `auto` uses this order:
+
+| Platform | `auto` order | Notes |
+|---|---|---|
+| Windows | `winmm` → `mido` | WinMM via ctypes, no pip packages |
+| Linux | `aseq` → `rawmidi` → `mido` | `aseq`: ALSA sequencer via `libasound` (ctypes); `rawmidi`: `/dev/snd/midiC*D*` fallback; `mido` as last fallback |
+| macOS | `mido` | requires `mido` + `python-rtmidi` |
+
+Explicit values: `auto`, `alsa` (`aseq` → `rawmidi`), `aseq`, `rawmidi`, `winmm`, `mido`.
+The native Linux backends need no third-party Python packages and work alongside PipeWire.
+
 ## Launch scripts
 
 | Script | Platform | Purpose |
 |---|---|---|
 | `run-windows.bat` | Windows | GUI with a console window; connects on startup |
 | `run-windows-silent.vbs` | Windows | GUI without a console window (for a desktop shortcut) |
-| `run-linux.sh` | Linux | GUI; checks Python, PySide6 and mido, connects on startup |
+| `run-linux.sh` | Linux | GUI; checks Python and PySide6, connects on startup |
 | `korugu-cli.bat` | Windows | CLI wrapper, e.g. `korugu-cli.bat info` |
 | `korugu-cli.sh` | Linux | CLI wrapper, e.g. `./korugu-cli.sh info` |
 
@@ -75,8 +89,10 @@ diff/inspect CLI commands, scriptable library API.
 ## Platforms and status
 
 - **Windows 10** (Python 3.15, PySide6 6.12.1): verified on a live nanoPAD — see `STATUS.md`.
-- **Linux / macOS**: `mido` + `python-rtmidi` backend is implemented but not tested yet (development happened on Windows).
-  On Linux no Korg driver is required: the device is a standard USB-MIDI class device (`nanoPAD PAD` / `nanoPAD CTRL`).
+- **Linux** (Python 3.14, PySide6 6.12.1): verified on a live nanoPAD with the native ALSA backend
+  (`aseq` primary, `rawmidi` fallback, `mido` optional fallback): read, backup, write/verify/restore and GUI.
+  No Korg driver is required — the device is a standard USB-MIDI class device.
+- **macOS**: `mido` + `python-rtmidi` backend is implemented but not tested yet.
 
 ## Limitations and next steps
 

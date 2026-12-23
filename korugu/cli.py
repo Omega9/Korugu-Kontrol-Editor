@@ -16,7 +16,8 @@ from .containers import (load_editor_file, load_global_file, load_scene_file,
                          save_scene_set_file, ContainerError)
 from .device import NanoPadSession, DeviceError, NoResponseError, DeviceRejectedError
 from .profiles import get_profile
-from .transport import TransportError, list_ports, open_transport, suggest_nanopad_ports
+from .transport import (TransportError, BACKEND_CHOICES, list_ports, open_transport,
+                        suggest_nanopad_ports)
 
 __version__ = "0.1.0"
 
@@ -403,14 +404,16 @@ def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--in-port", default=None, help="input port (default: nanoPAD PAD)")
     common.add_argument("--out-port", default=None, help="output port (default: nanoPAD CTRL)")
-    common.add_argument("--backend", choices=["auto", "winmm", "mido"], default="auto")
+    common.add_argument("--backend", choices=list(BACKEND_CHOICES), default="auto",
+                        help="transport backend (default: auto)")
 
     ap = argparse.ArgumentParser(prog="korugu-ctl", description="Korg nanoPAD (original) control tool")
     ap.add_argument("--version", action="version", version="korugu " + __version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("list", help="list MIDI ports")
-    s.add_argument("--backend", choices=["auto", "winmm", "mido"], default="auto")
+    s.add_argument("--backend", choices=list(BACKEND_CHOICES), default="auto",
+                   help="transport backend (default: auto)")
 
     sub.add_parser("info", parents=[common], help="identity + search device")
     s = sub.add_parser("dump-scene", parents=[common], help="read the current scene")

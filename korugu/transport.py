@@ -1,7 +1,9 @@
 """Cross-platform MIDI transport for SysEx.
 
 Windows: WinMM via ctypes (no external dependencies).
-Linux/macOS: mido + python-rtmidi (`pip install mido python-rtmidi`).
+Linux: native ALSA (sequencer via libasound ctypes, rawmidi fallback),
+       then mido + python-rtmidi as a fallback.
+macOS: mido + python-rtmidi (`pip install mido python-rtmidi`).
 
 Unified interface:
     transport.send(bytes)          — send a SysEx frame (F0 ... F7)
@@ -17,8 +19,9 @@ import time
 from ctypes import wintypes
 from dataclasses import dataclass
 
-__all__ = ["TransportError", "PortInfo", "list_ports", "suggest_nanopad_ports",
-           "open_transport", "WinMMTransport", "MidoTransport"]
+__all__ = ["TransportError", "PortInfo", "BACKEND_CHOICES", "list_ports",
+           "suggest_nanopad_ports", "open_transport", "WinMMTransport",
+           "MidoTransport"]
 
 
 class TransportError(RuntimeError):
@@ -334,10 +337,28 @@ class MidoTransport:
 # Shared functions
 # =====================================================================================
 
-def list_ports(backend: str = "auto") -> tuple[list[str], list[str]]:
-    """Return (inputs, outputs) — MIDI port names for the current platform."""
-    if backend == "auto":
-        backend = "winmm" if sys.platform == "win32" else "mido"
+BACKEND_CHOICES = ("auto", "alsa", "aseq", "rawmidi", "winmm", "mido")
+
+
+def _auto_chain() -> list[str]:
+    if sys.platform == "win32":
+        return ["winmm", "mido"]
+    if sys.platform.startswith("linux"):
+        return ["aseq", "rawmidi", "mido"]
+    return ["mido"]
+
+
+def _list_ports_backend(backend: str) -> tuple[list[str], list[str]]:
+    if backend in ("aseq", "rawmidi"):
+        if not sys.platform.startswith("linux"):
+            raise TransportError("%s backend is available on Linux only" % backend)
+        from . import alsa  # noqa: WPS433
+        try:
+            if backend == "aseq":
+                return alsa.list_seq_ports()
+            return alsa.list_rawmidi_ports()
+        except alsa.AlsaError as exc:
+            raise TransportError(str(exc)) from exc
     if backend == "winmm":
         if sys.platform != "win32":
             raise TransportError("WinMM is available on Windows only")
@@ -351,6 +372,37 @@ def list_ports(backend: str = "auto") -> tuple[list[str], list[str]]:
     raise TransportError("unknown backend: %r" % backend)
 
 
+def list_ports(backend: str = "auto") -> tuple[list[str], list[str]]:
+    """Return (inputs, outputs) — MIDI port names for the current platform."""
+    if backend == "auto":
+        errors = []
+        for name in _auto_chain():
+            try:
+                ins, outs = _list_ports_backend(name)
+            except TransportError as exc:
+                errors.append("%s: %s" % (name, exc))
+                continue
+            if ins or outs:
+                return ins, outs
+        if errors:
+            raise TransportError("no MIDI ports found (%s)" % "; ".join(errors))
+        return [], []
+    if backend == "alsa":
+        if not sys.platform.startswith("linux"):
+            raise TransportError("the ALSA backend is available on Linux only")
+        errors = []
+        for name in ("aseq", "rawmidi"):
+            try:
+                ins, outs = _list_ports_backend(name)
+            except TransportError as exc:
+                errors.append("%s: %s" % (name, exc))
+                continue
+            if ins or outs:
+                return ins, outs
+        raise TransportError("no ALSA MIDI ports found (%s)" % "; ".join(errors))
+    return _list_ports_backend(backend)
+
+
 def suggest_nanopad_ports(inputs: list[str], outputs: list[str]) -> tuple[str | None, str | None]:
     """Pick a nanoPAD port pair: IN = ...PAD, OUT = ...CTRL."""
     ins = [n for n in inputs if "nanopad" in n.lower()]
@@ -362,20 +414,50 @@ def suggest_nanopad_ports(inputs: list[str], outputs: list[str]) -> tuple[str | 
     return in_pref, out_pref
 
 
-def open_transport(in_name: str | None = None, out_name: str | None = None,
-                   backend: str = "auto", ports: tuple[list[str], list[str]] | None = None):
-    """Open the transport. If names are not given, select nanoPAD ports automatically."""
-    if backend == "auto":
-        backend = "winmm" if sys.platform == "win32" else "mido"
-    inputs, outputs = ports if ports is not None else list_ports(backend)
-    if not in_name or not out_name:
-        sug_in, sug_out = suggest_nanopad_ports(inputs, outputs)
-        in_name = in_name or sug_in
-        out_name = out_name or sug_out
-    if not in_name or not out_name:
-        raise TransportError("No nanoPAD MIDI ports found. Available IN=%r OUT=%r" % (inputs, outputs))
+def _open_backend_transport(backend: str, in_name: str, out_name: str):
+    if backend in ("aseq", "rawmidi"):
+        if not sys.platform.startswith("linux"):
+            raise TransportError("%s backend is available on Linux only" % backend)
+        from . import alsa  # noqa: WPS433
+        try:
+            if backend == "aseq":
+                return alsa.AlsaSeqTransport(in_name, out_name)
+            return alsa.RawMidiTransport(in_name, out_name)
+        except alsa.AlsaError as exc:
+            raise TransportError(str(exc)) from exc
     if backend == "winmm":
+        if sys.platform != "win32" or WinMMTransport is None:
+            raise TransportError("WinMM is available on Windows only")
         return WinMMTransport(in_name, out_name)
     if backend == "mido":
         return MidoTransport(in_name, out_name)
     raise TransportError("unknown backend: %r" % backend)
+
+
+def open_transport(in_name: str | None = None, out_name: str | None = None,
+                   backend: str = "auto", ports: tuple[list[str], list[str]] | None = None):
+    """Open the transport; auto prefers native ALSA on Linux and WinMM on Windows."""
+    if backend == "auto":
+        chain = _auto_chain()
+    elif backend == "alsa":
+        if not sys.platform.startswith("linux"):
+            raise TransportError("the ALSA backend is available on Linux only")
+        chain = ["aseq", "rawmidi"]
+    else:
+        chain = [backend]
+    errors = []
+    for name in chain:
+        try:
+            use_in, use_out = in_name, out_name
+            if not use_in or not use_out:
+                ins, outs = ports if ports is not None else _list_ports_backend(name)
+                sug_in, sug_out = suggest_nanopad_ports(ins, outs)
+                use_in = use_in or sug_in
+                use_out = use_out or sug_out
+            if not use_in or not use_out:
+                errors.append("%s: no nanoPAD ports" % name)
+                continue
+            return _open_backend_transport(name, use_in, use_out)
+        except TransportError as exc:
+            errors.append("%s: %s" % (name, exc))
+    raise TransportError("Could not open nanoPAD MIDI transport (%s)" % "; ".join(errors))

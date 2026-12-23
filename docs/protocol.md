@@ -14,7 +14,10 @@ The nanoPAD exposes two MIDI devices (two WinMM names on Windows; two ALSA raw-M
 | `nanoPAD PAD` | device → host (IN) | replies, dumps |
 | `nanoPAD CTRL` | host → device (OUT) | requests, data dumps |
 
-On Linux ALSA these are two rawmidi nodes (e.g. `hw:1,0,0` / `hw:1,0,1`; see `amidi -l` / `aconnect -l`) or two ALSA sequencer ports.
+On Linux the USB-MIDI class driver exposes one bidirectional ALSA sequencer port
+`nanoPAD:nanoPAD _ CTRL 28:0` (client `nanoPAD`, port 0) and one rawmidi node
+`/dev/snd/midiC3D0`; both carry IN and OUT traffic. The native Korugu backend prefers
+the sequencer port (`aseq`) and falls back to rawmidi.
 
 ## 2. SysEx frame
 

@@ -14,9 +14,5 @@ if ! "$PY" -c "import PySide6" >/dev/null 2>&1; then
     echo "  $PY -m pip install PySide6-Essentials mido python-rtmidi" >&2
     exit 1
 fi
-if ! "$PY" -c "import mido" >/dev/null 2>&1; then
-    echo "mido is not installed. Run:" >&2
-    echo "  $PY -m pip install mido python-rtmidi" >&2
-    exit 1
-fi
+# Native ALSA backend (Linux) needs no pip packages; mido/python-rtmidi is an optional fallback.
 exec "$PY" -m korugu_gui --connect "$@"

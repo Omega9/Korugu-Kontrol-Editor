@@ -35,7 +35,7 @@ except ImportError:  # direct script execution
     from korugu_gui.i18n import LANGUAGES, get_language, set_language, tr
 
 APP_TITLE = "Korugu Kontrol Editor"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.1.1"
 
 STYLE = """
 QMainWindow, QWidget { background-color: #0b1219; color: #e8f1f8; }

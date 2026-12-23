@@ -233,7 +233,7 @@ def rawmidi_node_path(name: str) -> str:
     m = RAWMIDI_NODE_RE.search(name or "")
     if not m:
         raise AlsaError("not an ALSA rawmidi device name: %r" % name)
-    return os.path.join("/dev/snd", m.group(0))
+    return "/dev/snd/" + m.group(0)
 
 
 # =====================================================================================

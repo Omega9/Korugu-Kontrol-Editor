@@ -12,7 +12,7 @@ from .containers import (load_editor_file, load_global_file, save_global_file,
                          save_scene_set_file, ContainerError)
 from . import ops
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "Scene", "Global", "XYPad", "TriggerPad", "Message", "parse_sysex", "pack78", "unpack78",

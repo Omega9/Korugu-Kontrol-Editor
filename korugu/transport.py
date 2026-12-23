@@ -368,7 +368,10 @@ def _list_ports_backend(backend: str) -> tuple[list[str], list[str]]:
             import mido  # noqa: WPS433
         except ImportError as exc:
             raise TransportError("mido is not installed: pip install mido python-rtmidi") from exc
-        return list(mido.get_input_names()), list(mido.get_output_names())
+        try:
+            return list(mido.get_input_names()), list(mido.get_output_names())
+        except Exception as exc:
+            raise TransportError("mido backend failed: %s" % exc) from exc
     raise TransportError("unknown backend: %r" % backend)
 
 

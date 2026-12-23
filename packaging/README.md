@@ -64,7 +64,7 @@ The defaults are `Omega9` / `Korugu-Kontrol-Editor`; override with
 workflow sets the owner/repo from `GITHUB_REPOSITORY`. Check the embedded value:
 
 ```bash
-./dist/Korugu-Kontrol-Editor-0.1.0-x86_64.AppImage --appimage-updateinformation
+./dist/Korugu-Kontrol-Editor-0.1.1-x86_64.AppImage --appimage-updateinformation
 ```
 
 For updates to work, publish both the `.AppImage` and the matching `.zsync`

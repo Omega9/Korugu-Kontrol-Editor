@@ -19,7 +19,7 @@ from .profiles import get_profile
 from .transport import (TransportError, BACKEND_CHOICES, list_ports, open_transport,
                         suggest_nanopad_ports)
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 def _print_err(msg: str) -> None:

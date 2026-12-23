@@ -1,0 +1,961 @@
+{
+  "format": "nanopad-backup",
+  "version": 1,
+  "device": "korg-nanopad",
+  "global": {
+    "midi_channel": 0,
+    "velocity_curve": 1,
+    "const_velocity": 127,
+    "opaque_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005a007901a7017f000b000bffffffff"
+  },
+  "scenes": [
+    {
+      "name": "Chromatic 0",
+      "xy": {
+        "midi_channel": 16,
+        "x_assign": 1,
+        "x_cc": 2,
+        "x_polarity": 0,
+        "y_assign": 1,
+        "y_cc": 64,
+        "y_polarity": 0,
+        "touch_assign": 0,
+        "touch_cc": 16,
+        "touch_off": 0,
+        "touch_on": 127,
+        "touch_attack": 0,
+        "touch_release": 0
+      },
+      "pads": [
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            39,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            48,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            45,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            43,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            51,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            49,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            36,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            38,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            40,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            42,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            44,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            46,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        }
+      ],
+      "tail_hex": "00000000000000000000000000000000"
+    },
+    {
+      "name": "Chromatic 1",
+      "xy": {
+        "midi_channel": 16,
+        "x_assign": 1,
+        "x_cc": 2,
+        "x_polarity": 0,
+        "y_assign": 1,
+        "y_cc": 64,
+        "y_polarity": 0,
+        "touch_assign": 0,
+        "touch_cc": 16,
+        "touch_off": 0,
+        "touch_on": 127,
+        "touch_attack": 0,
+        "touch_release": 0
+      },
+      "pads": [
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            60,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            61,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            62,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            63,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            64,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            65,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            66,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            67,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            68,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            69,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            70,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            71,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        }
+      ],
+      "tail_hex": "00000000000000000000000000000000"
+    },
+    {
+      "name": "Chromatic 2",
+      "xy": {
+        "midi_channel": 16,
+        "x_assign": 1,
+        "x_cc": 2,
+        "x_polarity": 0,
+        "y_assign": 1,
+        "y_cc": 64,
+        "y_polarity": 0,
+        "touch_assign": 0,
+        "touch_cc": 16,
+        "touch_off": 0,
+        "touch_on": 127,
+        "touch_attack": 0,
+        "touch_release": 0
+      },
+      "pads": [
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            72,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            73,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            74,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            75,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            76,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            77,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            78,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            79,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            80,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            81,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            82,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            83,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        }
+      ],
+      "tail_hex": "00000000000000000000000000000000"
+    },
+    {
+      "name": "Chromatic 3",
+      "xy": {
+        "midi_channel": 16,
+        "x_assign": 1,
+        "x_cc": 2,
+        "x_polarity": 0,
+        "y_assign": 1,
+        "y_cc": 64,
+        "y_polarity": 0,
+        "touch_assign": 0,
+        "touch_cc": 16,
+        "touch_off": 0,
+        "touch_on": 127,
+        "touch_attack": 0,
+        "touch_release": 0
+      },
+      "pads": [
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            84,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            85,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            86,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            87,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            88,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            89,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            90,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            91,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            92,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            93,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            94,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        },
+        {
+          "midi_channel": 16,
+          "assign_type": 2,
+          "numbers": [
+            95,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "switch_type": 0,
+          "cc_off": 0,
+          "cc_on": 127,
+          "roll_flam": 1
+        }
+      ],
+      "tail_hex": "00000000000000000000000000000000"
+    }
+  ]
+}

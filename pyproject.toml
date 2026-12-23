@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "korugu-kontrol-editor"
+version = "0.1.0"
+description = "Korugu Kontrol Editor — cross-platform configurator and CLI for KORG nanoPAD (original, X07840)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.6"]
+linux = ["mido", "python-rtmidi"]
+
+[project.scripts]
+korugu = "korugu.cli:main"
+korugu-editor = "korugu_gui.app:main"
+
+[tool.setuptools]
+packages = ["korugu", "korugu_gui"]

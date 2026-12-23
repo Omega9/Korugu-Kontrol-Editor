@@ -2,7 +2,7 @@
 
 [Russian version](README.ru.md)
 
-Cross-platform configurator for **KORG nanoPAD** (original, USB `VID_0944/PID_010E`, internal code `X07840`) —
+Cross-platform configurator for **KORG nanoPAD 1** (original, USB `VID_0944/PID_010E`, internal code `X07840`) —
 a free replacement for KORG Kontrol Editor, plus a CLI and a pure-Python protocol library.
 
 Vibecode: GigaChat Reason
